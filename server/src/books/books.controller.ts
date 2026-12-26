@@ -1,4 +1,10 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import {
+    Controller,
+    Get,
+    Post,
+    Body,
+    BadRequestException,
+} from '@nestjs/common';
 import { BooksService } from './books.service.js';
 import type { Book } from './book.js';
 
@@ -13,6 +19,10 @@ export class BooksController {
 
     @Post()
     create(@Body() body: { title: string }): Book {
-        return this.booksService.create(body.title);
+        if (typeof body?.title !== 'string' || body.title.trim() === '') {
+            throw new BadRequestException('Введите название книги');
+        }
+
+        return this.booksService.create(body.title.trim());
     }
 }

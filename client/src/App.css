@@ -139,3 +139,20 @@ footer {
   color: #887387;
   font-size: 14px;
 }
+
+.error {
+  color: #b42345;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.book-counter {
+  color: #94618e;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}

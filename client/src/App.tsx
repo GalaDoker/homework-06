@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { getBooks, createBook } from './api';
 import { BookForm } from './components/BookForm';
 import { BookList } from './components/BookList';
 import type { Book } from './types';
@@ -6,14 +7,23 @@ import './App.css';
 
 function App() {
   const [books, setBooks] = useState<Book[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
 
-  function addBook(title: string) {
-    const newBook: Book = {
-      id: books.length + 1,
-      title: title,
-    };
+  useEffect(() => {
+    getBooks()
+      .then(setBooks)
+      .catch(() => {
+        setLoadError('Не удалось загрузить список книг');
+      })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
-    setBooks([...books, newBook]);
+  async function addBook(title: string): Promise<void> {
+    const newBook = await createBook(title);
+    setBooks((previousBooks) => [...previousBooks, newBook]);
   }
 
   return (
@@ -29,7 +39,19 @@ function App() {
       </header>
 
       <BookForm onAdd={addBook} />
-      <BookList books={books} />
+
+      {loading ? (
+        <section>
+          <p>Загрузка книг...</p>
+        </section>
+      ) : loadError ? (
+        <section>
+          <p className="error">{loadError}</p>
+        </section>
+      ) : (
+        <BookList books={books} />
+      )}
+
       <footer>
         Книги, которые хочется прочитать ♡
       </footer>
