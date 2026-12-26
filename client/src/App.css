@@ -1,0 +1,141 @@
+#root {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+main {
+  display: grid;
+  gap: 24px;
+}
+
+/* Заголовки */
+
+h1 {
+  font-size: 36px;
+  color: #51364f;
+}
+
+h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+p {
+  color: #887387;
+}
+
+/* Карточки формы и списка */
+
+form,
+section {
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #eadcf1;
+  border-radius: 20px;
+  box-shadow: 0 6px 24px rgba(81, 54, 79, 0.06);
+}
+
+/* Поле ввода */
+
+input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #e5d5e7;
+  border-radius: 10px;
+  background: #fcf9fd;
+  color: #51364f;
+}
+
+input::placeholder {
+  color: #a28ca1;
+}
+
+input:focus {
+  outline: 2px solid #c6a3d4;
+}
+
+/* Кнопка добавления */
+
+button {
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #94618e;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #7e4c78;
+}
+
+/* Расположение элементов формы */
+
+form {
+  display: grid;
+  gap: 14px;
+}
+
+form h2 {
+  margin-bottom: 4px;
+}
+
+/* Список книг */
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+li {
+  padding: 16px 18px;
+  background: #faf6fb;
+  border-left: 4px solid #c6a3d4;
+  border-radius: 10px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+li:nth-child(even) {
+  background: #fcf1f6;
+  border-left-color: #d6a1ba;
+}
+
+/* Оформление заголовка */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.library-icon {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  background: #eadcf1;
+  border-radius: 20px;
+  font-size: 36px;
+}
+
+.eyebrow {
+  color: #94618e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+/* Нижняя подпись */
+
+footer {
+  text-align: center;
+  color: #887387;
+  font-size: 14px;
+}
